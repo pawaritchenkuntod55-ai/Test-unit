@@ -1,4 +1,4 @@
-name: CI
+Name: CI
 
 on:
   push:
@@ -20,9 +20,11 @@ jobs:
           distribution: 'temurin'
           java-version: 17
 
-      # Only remove the atlas this mod actually generates
+      # Only remove the atlases this mod actually generates:
+      #   Images/            -> game.atlas, game.png (game2.png ... if it overflows)
+      #   Images.Improvements/ -> Improvements.atlas, Improvements.png
       - name: Clean old atlas
-        run: rm -f game.atlas game.png
+        run: rm -f game.atlas game*.png Improvements.atlas Improvements*.png
 
       # No continue-on-error: if the download or packing fails, the job stops
       # here and does NOT commit a repo with the atlas deleted.
@@ -43,4 +45,3 @@ jobs:
           git add .
           git commit -m "Auto-generate atlas" || echo "No changes"
           git push
-          
